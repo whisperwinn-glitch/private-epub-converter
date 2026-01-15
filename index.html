@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Private EPUB Converter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    textarea {
+      height: 260px;
+      resize: vertical;
+    }
+    button {
+      background: #111;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .locked {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .note {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🔒 Private Author EPUB Converter</h2>
+
+<div class="note">
+  Author-only tool. Converts your own writing into EPUB.
+</div>
+
+<input id="authorKey" placeholder="Enter Author Key">
+<input id="storyUrl" placeholder="Wattpad Story URL (reference only)">
+
+<button onclick="unlockApp()">Unlock Editor</button>
+
+<div id="editor" class="locked">
+
+  <input id="title" placeholder="Story Title">
+  <input id="author" placeholder="Author Name">
+
+  <textarea id="content" placeholder="
+Paste your FULL story here.
+
+Use:
+# Chapter One
+# Chapter Two
+
+to separate chapters automatically.
+"></textarea>
+
+  <button onclick="generateEPUB()">Convert to EPUB</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
